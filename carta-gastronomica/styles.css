@@ -1,0 +1,415 @@
+/* =========================================================
+   Carta Gastronómica Digital — estilos
+   Colores y tipografías tomados del prototipo en Figma
+   ========================================================= */
+/* Tipografías incluidas en la carpeta /fonts (funcionan sin internet) */
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: italic; font-display: swap; src: url("fonts/inter-latin-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; font-style: normal; font-display: swap; src: url("fonts/inter-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/instrument-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --fondo: #f4ebdd;      /* crema de fondo */
+  --cafe: #694b38;       /* títulos y botón principal */
+  --tarjeta: #d9d9d9;    /* gris de las tarjetas */
+  --borde: #000;
+  --radio: 12px;
+  --ancho: 393px;        /* ancho del iPhone 14/15 Pro del diseño */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background: #2a211b;
+  color: #000;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* =========================================================
+   Simulador de celular
+   ========================================================= */
+.escena {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #4a3a2e 0%, #2a211b 60%, #1b1511 100%);
+}
+.rotulo {
+  position: absolute;
+  top: 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: #d8c7b0;
+  opacity: .8;
+}
+
+/* Carcasa: 393×852 de pantalla + 12px de borde. La escala la ajusta app.js */
+.marco {
+  position: relative;
+  width: 417px;
+  height: 876px;
+  padding: 12px;
+  border-radius: 68px;
+  background: linear-gradient(145deg, #3a3a3c, #1c1c1e 45%, #2c2c2e);
+  box-shadow:
+    0 0 0 2px #55555a,
+    0 0 0 3px #111,
+    0 40px 80px rgba(0,0,0,.55),
+    inset 0 0 3px rgba(255,255,255,.25);
+  transform: scale(var(--escala, 1));
+  transform-origin: center;
+  flex: none;
+}
+.boton-lateral {
+  position: absolute;
+  width: 4px;
+  background: #2c2c2e;
+  border: 1px solid #55555a;
+}
+.silencio      { left: -5px;  top: 140px; height: 30px; border-radius: 3px 0 0 3px; }
+.volumen-arriba{ left: -5px;  top: 196px; height: 58px; border-radius: 3px 0 0 3px; }
+.volumen-abajo { left: -5px;  top: 266px; height: 58px; border-radius: 3px 0 0 3px; }
+.encendido     { right: -5px; top: 220px; height: 90px; border-radius: 0 3px 3px 0; }
+
+.telefono {
+  position: relative;
+  width: var(--ancho);
+  height: 852px;
+  border-radius: 56px;
+  overflow: hidden;
+  background: var(--fondo);
+  isolation: isolate;
+}
+
+.isla {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 125px;
+  height: 36px;
+  border-radius: 20px;
+  background: #000;
+  z-index: 3;
+}
+
+.barra-estado {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 54px;
+  padding: 18px 30px 0 46px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-family: system-ui, -apple-system, "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  background: var(--fondo);
+  z-index: 2;
+}
+.barra-estado .iconos { display: flex; gap: 6px; align-items: center; padding-top: 3px; }
+.barra-estado svg { fill: currentColor; }
+
+/* Área con scroll dentro del teléfono */
+#app {
+  position: absolute;
+  inset: 0;
+  padding-top: 54px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#app::-webkit-scrollbar { display: none; }
+
+.barra-inicio {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: #000;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* En un celular real: pantalla completa, sin carcasa */
+@media (max-width: 500px) {
+  .escena { background: var(--fondo); }
+  .rotulo, .boton-lateral, .isla, .barra-estado, .barra-inicio { display: none; }
+  .marco { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; background: none; transform: none; }
+  .telefono { width: 100%; height: 100%; border-radius: 0; }
+  #app { padding-top: 0; }
+}
+
+/* Contenido de cada pantalla */
+.pantalla {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 22px 56px; /* espacio para la barra de inicio */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: entrar .25s ease-out;
+}
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Encabezado de cada pantalla ---------- */
+.titulo {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.21;
+  color: var(--cafe);
+  text-align: center;
+  max-width: 303px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.subtitulo {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--cafe);
+  text-align: center;
+  max-width: 326px;
+  margin: 38px 0 24px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Pantalla 1: menú de categorías ---------- */
+.categorias { width: 100%; display: flex; flex-direction: column; gap: 27px; }
+
+.boton-categoria {
+  width: 100%;
+  height: 76px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  font: inherit;
+  font-size: 20px;
+  color: #000;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s, background-color .12s, box-shadow .12s;
+}
+.boton-categoria:hover { background: #cfcfcf; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+.boton-categoria:active { transform: scale(.98); }
+
+/* ---------- Pantalla 0: bienvenida ---------- */
+.bienvenida {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 20px;
+}
+.collage {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+  height: 300px;
+  margin-bottom: 34px;
+}
+.collage .foto {
+  position: absolute;
+  width: 227px;
+  height: 163px;
+  box-shadow: 0 10px 24px rgba(105, 75, 56, .35);
+  border: 5px solid #fff;
+  outline: 1px solid var(--borde);
+}
+.foto-atras    { top: 0;     right: 0; transform: rotate(6deg); }
+.foto-adelante { bottom: 0;  left: 0;  transform: rotate(-5deg); }
+
+.bienvenida-titulo {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.05;
+  color: var(--cafe);
+}
+.bienvenida-texto {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  color: var(--cafe);
+  margin-top: 8px;
+}
+.bienvenida .subtitulo { margin: 18px 0 30px; min-height: 0; }
+.bienvenida .boton-entrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0;
+  font-size: 14px;
+  text-decoration: none;
+  letter-spacing: .02em;
+}
+
+/* ---------- Pantalla 2: lista de platos ---------- */
+.platos { width: 100%; display: flex; flex-direction: column; gap: 25px; }
+
+.tarjeta-plato {
+  display: block;
+  width: 100%;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 10px 18px 18px;
+  text-align: center;
+  color: #000;
+  text-decoration: none;
+  transition: transform .12s, box-shadow .12s;
+}
+.tarjeta-plato:hover { box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.tarjeta-plato:active { transform: scale(.985); }
+
+.tarjeta-plato h2 { font-size: 20px; line-height: 1.25; margin-bottom: 2px; }
+
+.foto {
+  display: block;
+  width: 227px;
+  height: 163px;
+  margin: 0 auto;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: #bbb;
+}
+
+.tarjeta-plato p { font-size: 16px; line-height: 1.21; margin-top: 9px; }
+.ver-ficha { display: inline-block; }
+.tarjeta-plato:hover .ver-ficha { text-decoration: underline; }
+
+/* Enlaces de "volver" */
+.volver {
+  font-size: 12px;
+  color: #000;
+  text-decoration: none;
+  margin-top: 40px;
+  padding: 8px 4px; /* área táctil más cómoda */
+}
+.volver:hover { text-decoration: underline; }
+
+/* ---------- Pantalla 3: ficha informativa ---------- */
+.ficha {
+  width: 317px;
+  max-width: 100%;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 4px 18px 32px;
+}
+.ficha .volver { display: inline-block; margin: 0 0 2px -8px; padding: 4px 0; }
+.ficha .foto { margin-bottom: 4px; }
+
+.ficha-nombre { font-size: 20px; text-align: center; line-height: 1.25; }
+.ficha-acompanamiento {
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--cafe);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.linea { border: 0; border-top: 1px solid var(--borde); margin: 0 -6px; }
+
+.ficha h3 { font-size: 20px; margin: 4px 0 2px -8px; }
+
+.texto-cafe {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  line-height: 1.21;
+  color: var(--cafe);
+}
+.ingredientes { padding: 0 6px 0 20px; margin-bottom: 18px; min-height: 75px; }
+
+.perfil {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  padding-left: 26px;
+  margin-bottom: 38px;
+}
+
+.boton-personal {
+  width: 274px;
+  max-width: 100%;
+  height: 41px;
+  margin: 28px auto 0;
+  display: block;
+  background: var(--cafe);
+  border: 1px solid var(--cafe);
+  border-radius: var(--radio);
+  color: var(--fondo);
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  transition: filter .12s, transform .12s;
+}
+.boton-personal:hover { filter: brightness(1.12); }
+.boton-personal:active { transform: scale(.98); }
+.boton-personal:disabled { filter: none; opacity: .7; cursor: default; }
+
+/* ---------- Categorías sin platos aún ---------- */
+.vacio {
+  width: 100%;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 18px;
+}
+.vacio small { display: block; margin-top: 8px; font-size: 14px; color: #444; }
+
+/* ---------- Aviso flotante ---------- */
+.aviso {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  width: calc(100% - 44px);
+  max-width: 349px;
+  background: var(--cafe);
+  color: var(--fondo);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  text-align: center;
+  padding: 14px 16px;
+  border-radius: var(--radio);
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  animation: entrar .2s ease-out;
+}
+
+/* Accesibilidad: foco visible al navegar con teclado */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cafe); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="227" height="163" viewBox="0 0 227 163">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3a3c"/><stop offset="1" stop-color="#1d1c1e"/>
+    </linearGradient>
+    <radialGradient id="plato" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".85" stop-color="#e9e7e3"/><stop offset="1" stop-color="#c9c6c0"/>
+    </radialGradient>
+    <radialGradient id="arroz" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#fbf2d8"/><stop offset=".7" stop-color="#ecd9a8"/><stop offset="1" stop-color="#d4b97c"/>
+    </radialGradient>
+    <radialGradient id="sombra" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <g id="grano"><ellipse rx="3.2" ry="1.6" fill="#fffaf0" stroke="#d9c38d" stroke-width=".5"/></g>
+    <g id="hongo">
+      <path d="M-9 0 q0 -9 9 -9 q9 0 9 9 z" fill="#8a5a36"/>
+      <path d="M-9 0 q0 -9 9 -9 q9 0 9 9 z" fill="none" stroke="#5c3a20" stroke-width=".8"/>
+      <rect x="-3.2" y="0" width="6.4" height="8" rx="2" fill="#e8d3b2"/>
+      <path d="M-6 -1 q6 -2 12 0" stroke="#c99a6b" stroke-width="1" fill="none"/>
+    </g>
+  </defs>
+  <rect width="227" height="163" fill="url(#fondo)"/>
+  <!-- servilleta y tenedor -->
+  <rect x="178" y="10" width="44" height="143" rx="4" fill="#d8cfc0" opacity=".9"/>
+  <path d="M199 22 v120" stroke="#9a9590" stroke-width="5" stroke-linecap="round"/>
+  <path d="M194 22 v22 M199 22 v22 M204 22 v22" stroke="#b3aea8" stroke-width="2" stroke-linecap="round"/>
+  <!-- plato -->
+  <ellipse cx="92" cy="90" rx="86" ry="66" fill="url(#sombra)"/>
+  <ellipse cx="90" cy="82" rx="80" ry="62" fill="url(#plato)"/>
+  <ellipse cx="90" cy="82" rx="58" ry="44" fill="#f4f2ee"/>
+  <ellipse cx="90" cy="82" rx="50" ry="37" fill="url(#arroz)"/>
+  <!-- granos -->
+  <g>
+    <use href="#grano" x="62" y="70" transform="rotate(20 62 70)"/><use href="#grano" x="74" y="62"/><use href="#grano" x="88" y="58" transform="rotate(-25 88 58)"/>
+    <use href="#grano" x="104" y="62" transform="rotate(15 104 62)"/><use href="#grano" x="118" y="72"/><use href="#grano" x="122" y="88" transform="rotate(30 122 88)"/>
+    <use href="#grano" x="112" y="102" transform="rotate(-10 112 102)"/><use href="#grano" x="96" y="108"/><use href="#grano" x="78" y="106" transform="rotate(25 78 106)"/>
+    <use href="#grano" x="62" y="96"/><use href="#grano" x="56" y="84" transform="rotate(-30 56 84)"/><use href="#grano" x="90" y="90" transform="rotate(10 90 90)"/>
+    <use href="#grano" x="70" y="82" transform="rotate(-15 70 82)"/><use href="#grano" x="106" y="84"/><use href="#grano" x="84" y="74" transform="rotate(35 84 74)"/>
+    <use href="#grano" x="100" y="96" transform="rotate(-20 100 96)"/>
+  </g>
+  <!-- champiñones -->
+  <use href="#hongo" x="78" y="78"/>
+  <use href="#hongo" x="104" y="74" transform="rotate(-15 104 74)"/>
+  <use href="#hongo" x="92" y="98" transform="rotate(12 92 98)"/>
+  <use href="#hongo" x="66" y="94" transform="rotate(-8 66 94)"/>
+  <!-- parmesano y perejil -->
+  <g fill="#fff8e0">
+    <path d="M84 64 l10 -3 l-2 4z"/><path d="M110 92 l9 -2 l-3 4z"/><path d="M70 72 l8 1 l-4 3z"/><path d="M98 86 l7 -3 l-1 4z"/>
+  </g>
+  <g fill="#3d8a32">
+    <circle cx="80" cy="68" r="1.6"/><circle cx="114" cy="82" r="1.6"/><circle cx="96" cy="70" r="1.4"/><circle cx="72" cy="102" r="1.6"/>
+    <circle cx="108" cy="104" r="1.4"/><circle cx="60" cy="80" r="1.3"/><circle cx="88" cy="86" r="1.4"/>
+  </g>
+  <path d="M100 56 q8 -10 18 -4 q-7 10 -18 4z" fill="#3d8a32"/>
+  <!-- pimienta -->
+  <g fill="#2a2420"><circle cx="76" cy="88" r=".8"/><circle cx="102" cy="68" r=".8"/><circle cx="116" cy="96" r=".8"/><circle cx="86" cy="104" r=".8"/></g>
+</svg>
